@@ -1,5 +1,6 @@
 package com.artmaker.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Toast;
@@ -41,7 +42,13 @@ public class MainActivity extends AppCompatActivity {
         listaObras = findViewById(R.id.listaObras);
         listaObras.setLayoutManager(new LinearLayoutManager(this));
 
-        cargarObras();
+        findViewById(R.id.botonIrPublicar).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, PublicarObraActivity.class)));
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarObras(); // se ejecuta cada vez que la pantalla vuelve a verse
     }
 
     private void cargarObras() {
